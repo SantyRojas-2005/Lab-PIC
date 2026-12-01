@@ -2,7 +2,7 @@ const RegisterForm = () => (
   <form className="register-form">
     <p>
       <label htmlFor="register-name">Nombre</label>
-      <input id="register-name" name="name" type="text" />
+      <input id="register-name" name="name" type="text" autoComplete="name" />
     </p>
 
     <p>
@@ -11,6 +11,7 @@ const RegisterForm = () => (
         id="register-email"
         name="email"
         type="email"
+        autoComplete="email"
         aria-describedby="email-hint"
       />
     </p>
