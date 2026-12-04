@@ -1,6 +1,16 @@
-# Encuesta de la clase · Laboratorio 1
+# Encuesta de la clase · Laboratorios 1 y 2
 
-Aplicación de React creada con Vite para la **Unidad 2 (React)** de Programación Integrativa de Componentes Web. Implementa la interfaz de la Encuesta de la clase con las tres pantallas apiladas (**Registro**, **Preguntas** y **Administración**) utilizando componentes reutilizables, `props`, composición con `children`, semántica HTML y atributos ARIA.
+Aplicación de React creada con Vite para la **Unidad 2 (React)** de Programación Integrativa de Componentes Web. Implementa la interfaz interactiva de la Encuesta de la clase con las tres pantallas apiladas (**Registro**, **Preguntas** y **Administración**) utilizando componentes reutilizables, `props`, composición con `children`, manejo de eventos, estado inmutable con `useState`, flujo de datos unidireccional, `useId`, semántica HTML y atributos ARIA.
+
+## Qué incluye cada avance
+
+- **Laboratorio 1**: estructura del proyecto con Vite, 8 componentes en `src/components/`, datos en `src/data/questions.js`, composición con `children` en `Panel` y `QuestionCard`, y accesibilidad (`label`/`htmlFor`, `fieldset`/`legend`, `aria-describedby`).
+- **Laboratorio 2**:
+  - Manejadores `onChange` en `ChoiceOption` y `TextAnswer`, y `<button type="button" onClick={handleClear}>` («Borrar mis respuestas»).
+  - Estado `answers` en `App` (`useState({})`) actualizado de forma inmutable con spread (`setAnswers((prev) => ({ ...prev, [questionId]: value }))`).
+  - Flujo unidireccional: `answers` baja por props (`checked` y `value`) y los avisos suben por `onAnswer(questionId, value)`.
+  - Progreso derivado (`answered`) mostrado en `Header` dentro de `<p aria-live="polite">Respondiste N de 3 preguntas</p>`, con el botón de borrar deshabilitado cuando no hay respuestas.
+  - `Panel` reutilizable con `title`, `children` e identificador único generado con `useId()`.
 
 ## Requisitos
 
@@ -11,8 +21,8 @@ Aplicación de React creada con Vite para la **Unidad 2 (React)** de Programaci�
 
 1. Clonar el repositorio y entrar a la carpeta del proyecto:
    ```bash
-   git clone <URL-DEL-REPOSITORIO>
-   cd encuesta
+   git clone https://github.com/SantyRojas-2005/Lab-PIC.git
+   cd Lab-PIC
    ```
 2. Instalar las dependencias:
    ```bash
@@ -42,6 +52,8 @@ encuesta/
 ├── index.html
 ├── package.json
 ├── vite.config.js
+├── public/
+│   └── favicon.svg
 └── src/
     ├── App.jsx
     ├── index.css
@@ -61,4 +73,4 @@ encuesta/
 
 ## Declaración de uso de IA
 
-- **Qué se revisó y verificó**: se comprobó que `src/data/questions.js` coincide con el archivo entregado en `Lab1_Encuesta_kit.zip`, que ningún componente lee `questions` directamente desde su interior, que todas las rutas de `import` usan `./` con las mayúsculas exactas, que `npm run lint` y `npm run build` pasan sin errores, y que en Chrome DevTools cada campo y cada pregunta muestran su `Name` y `Description` accesibles.
+- **Qué se revisó y verificó**: se comprobó que `answers` vive únicamente en `App`, que el contador del encabezado se deriva de `answers` sin otro `useState`, que ningún manejador se invoca al renderizar, que `Panel` genera sus `id` con `useId` sin `aria-labelledby` rotos, que `npm run lint` y `npm run build` terminan sin errores, y que en Chrome DevTools y React DevTools el estado, las props y la accesibilidad funcionan sin errores ni avisos en consola.
