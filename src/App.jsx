@@ -1,3 +1,4 @@
+import { useState } from "react";
 import questions from "./data/questions.js";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
@@ -9,13 +10,19 @@ import TextAnswer from "./components/TextAnswer.jsx";
 import AdminQuestionForm from "./components/AdminQuestionForm.jsx";
 
 const App = () => {
+  const [answers, setAnswers] = useState({});
+
+  const answered = Object.values(answers).filter(
+    (value) => value.trim() !== ""
+  ).length;
+
   const handleClear = () => {
-    console.log("Borrar mis respuestas");
+    setAnswers({});
   };
 
   return (
     <>
-      <Header />
+      <Header answered={answered} total={questions.length} />
 
       <main>
         <Panel id="register" title="Registro">
@@ -69,7 +76,7 @@ const App = () => {
             <TextAnswer questionId={questions[2].id} />
           </QuestionCard>
 
-          <button type="button" onClick={handleClear}>
+          <button type="button" onClick={handleClear} disabled={answered === 0}>
             Borrar mis respuestas
           </button>
         </Panel>
